@@ -1,0 +1,55 @@
+{
+  "name": "sandcanary",
+  "version": "0.1.0",
+  "description": "Rehearse a repo in a locked-down agent sandbox before an agent has to, then write the Copilot and Cursor config that fixes it.",
+  "license": "MIT",
+  "author": "Katia Wheeler",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/katiawheeler/sandcanary.git"
+  },
+  "bugs": {
+    "url": "https://github.com/katiawheeler/sandcanary/issues"
+  },
+  "homepage": "https://github.com/katiawheeler/sandcanary#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "sandcanary": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "action.yml",
+    "data",
+    "schema",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config vitest.config.mjs",
+    "test:integration": "vitest run --config vitest.integration.config.mjs",
+    "lint": "eslint .",
+    "check:dist": "npm run build && git diff --exit-code -- dist",
+    "update-allowlist": "tsx scripts/update-copilot-allowlist.ts"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "yaml": "^2.8.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@vercel/ncc": "^0.45.0",
+    "ajv": "^8.17.1",
+    "eslint": "^10.16.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

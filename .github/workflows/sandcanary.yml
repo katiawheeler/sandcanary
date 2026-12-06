@@ -1,0 +1,31 @@
+name: sandcanary
+
+on:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      command:
+        description: check lints config. run rehearses the commands in Docker.
+        type: choice
+        options:
+          - check
+          - run
+        default: check
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  sandcanary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./
+        with:
+          command: ${{ github.event_name == 'workflow_dispatch' && inputs.command || 'check' }}
+          github-token: ${{ github.token }}

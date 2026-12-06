@@ -1,0 +1,60 @@
+{
+  "recipes": [
+    {
+      "id": "corepack",
+      "title": "corepack",
+      "command_pattern": "\\b(corepack|pnpm)\\b",
+      "prewarm": "corepack enable && corepack prepare --activate",
+      "hosts": [
+        { "host": "registry.npmjs.org" },
+        { "host": "registry.yarnpkg.com" },
+        { "host": "repo.yarnpkg.com" },
+        { "host": "get.pnpm.io" }
+      ]
+    },
+    {
+      "id": "playwright",
+      "title": "playwright",
+      "command_pattern": "\\bplaywright\\b",
+      "prewarm": "npx playwright install --with-deps",
+      "hosts": [
+        { "host": "playwright.azureedge.net" },
+        { "host": "cdn.playwright.dev" },
+        { "host": "playwright-akamai.azureedge.net" },
+        { "host": "playwright-verizon.azureedge.net" },
+        { "host": "playwright.download.prss.microsoft.com" }
+      ]
+    },
+    {
+      "id": "wp-env",
+      "title": "wp-env",
+      "command_pattern": "\\bwp-env\\b",
+      "prewarm": "npx wp-env start && npx wp-env stop",
+      "hosts": [{ "host": "wordpress.org" }, { "host": "downloads.wordpress.org" }]
+    },
+    {
+      "id": "flutter",
+      "title": "flutter",
+      "command_pattern": "\\b(flutter|dart|melos)\\b",
+      "prewarm": "flutter precache",
+      "hosts": [
+        { "host": "pub.dev" },
+        { "host": "pub.dartlang.org" },
+        { "host": "storage.googleapis.com", "requires_command": true }
+      ]
+    },
+    {
+      "id": "dotnet",
+      "title": "dotnet",
+      "command_pattern": "\\bdotnet\\b",
+      "prewarm": "dotnet restore",
+      "hosts": [
+        { "host": "dotnetcli.azureedge.net" },
+        { "host": "dotnetcli.blob.core.windows.net" },
+        { "host": "api.nuget.org" },
+        { "host": "dc.services.visualstudio.com" },
+        { "host": "builds.dotnet.microsoft.com" }
+      ]
+    }
+  ]
+}
