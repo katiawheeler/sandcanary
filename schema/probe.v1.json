@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/katiawheeler/sandcanary/schema/probe.v1.json",
+  "title": "sandcanary probe",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema", "ts", "session", "tools", "env_names", "proxy_env", "reach"],
+  "properties": {
+    "schema": { "const": "sandcanary-probe/v1" },
+    "ts": { "type": "string" },
+    "session": {
+      "type": "object",
+      "required": ["user", "uid", "os", "arch", "cpus", "mem_gb"],
+      "properties": {
+        "user": { "type": "string" },
+        "uid": { "type": "number" }
+      }
+    },
+    "tools": { "type": "object" },
+    "env_names": { "type": "array", "items": { "type": "string" } },
+    "proxy_env": { "type": "object" },
+    "reach": { "type": "array" }
+  }
+}

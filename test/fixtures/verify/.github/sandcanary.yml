@@ -1,0 +1,30 @@
+version: 1
+targets: [copilot]
+rehearse:
+  runtime: docker
+  image: node:20-bookworm
+  user: root
+  fidelity: proxy
+  limits:
+    cpus: 1
+    memory: 512m
+    pids: 256
+    command_timeout: 20s
+    total_timeout: 3m
+  verify: true
+network:
+  allowlist: []
+  never_allow: []
+policy:
+  fail_on: error
+outputs:
+  dir: .sandcanary/out
+profiles:
+  copilot:
+    recommended_allowlist: true
+    firewall: true
+
+commands:
+  agent:
+    - name: telemetry
+      run: bash /work/fetch.sh telemetry.example

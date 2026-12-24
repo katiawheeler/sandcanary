@@ -1,0 +1,35 @@
+version: 1
+targets: [copilot, cursor]
+rehearse:
+  image: node:20-bookworm
+  user: root
+  fidelity: proxy
+  verify: true
+commands:
+  setup:
+    - name: install
+      run: npm ci
+  agent:
+    - name: typecheck
+      run: npm run typecheck
+    - name: test
+      run: npm test
+    - name: lint
+      run: npm run lint
+      optional: true
+network:
+  allowlist: []
+  never_allow: []
+profiles:
+  copilot:
+    recommended_allowlist: true
+    firewall: true
+    runs_on: ubuntu-latest
+  cursor:
+    network_mode: allowlist-only
+    always_reachable:
+      - github.com
+policy:
+  fail_on: error
+outputs:
+  dir: .sandcanary/out

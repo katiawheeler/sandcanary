@@ -1,0 +1,41 @@
+name: sandcanary
+description: "Rehearse this repo in a locked-down agent sandbox and write the Copilot and Cursor config that would have failed. Do not run this action from pull_request_target."
+author: Katia Wheeler
+branding:
+  icon: shield
+  color: yellow
+inputs:
+  config:
+    description: Path to the sandcanary config.
+    required: false
+    default: .github/sandcanary.yml
+  command:
+    description: "check, run, or generate. check does not need Docker. run rehearses the commands."
+    required: false
+    default: run
+  fail-on:
+    description: "error, warning, or never. Overrides policy.fail_on for this run. Leave empty to use the config."
+    required: false
+    default: ""
+  keep:
+    description: Leave rehearsal containers in place. For debugging.
+    required: false
+    default: "false"
+  offline-stub:
+    description: Record hosts and answer 502 instead of contacting them. For tests.
+    required: false
+    default: "false"
+  github-token:
+    description: Token used for one sticky pull request comment. The comment is skipped when this is empty or the pull request is from a fork.
+    required: false
+    default: ${{ github.token }}
+outputs:
+  report-path:
+    description: Path of report.json, relative to the workspace when the file was written.
+  verdict:
+    description: Per-target verdict, for example copilot=fail,cursor=pass.
+  blocked-host-count:
+    description: Number of distinct hosts blocked in at least one target.
+runs:
+  using: node20
+  main: dist/index.js

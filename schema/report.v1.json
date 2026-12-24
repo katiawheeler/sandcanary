@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/katiawheeler/sandcanary/schema/report.v1.json",
+  "title": "sandcanary report",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema", "tool_version", "repo", "head_sha", "ts", "fidelity", "targets", "commands", "hosts", "findings", "verdict", "verified"],
+  "properties": {
+    "schema": { "const": "sandcanary/v1" },
+    "tool_version": { "type": "string" },
+    "repo": { "type": "string" },
+    "head_sha": { "type": "string" },
+    "ts": { "type": "string" },
+    "fidelity": { "enum": ["proxy", "static"] },
+    "targets": { "type": "array", "items": { "type": "string" } },
+    "commands": { "type": "array" },
+    "hosts": { "type": "array" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "severity", "evidence", "fix", "botfault"],
+        "properties": {
+          "code": { "type": "string" },
+          "name": { "type": "string" },
+          "severity": { "enum": ["error", "warning", "info"] },
+          "botfault": {
+            "type": "object",
+            "required": ["cause", "subcause"],
+            "properties": {
+              "cause": { "type": "string" },
+              "subcause": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "verdict": { "type": "object" },
+    "verified": { "type": "object" }
+  }
+}

@@ -1,0 +1,5 @@
+# sandcanary 0.1.0 | target: copilot | commit 9f2c1ab
+# Paste into Settings > Copilot > Internet access > Custom allowlist (repository or organization).
+# 1 host already covered by Copilot's recommended allowlist is omitted.
+# Every line is an exfiltration path for a prompt-injected agent. Prefer moving the download into setup.
+wordpress.org            # test: 2 requests, fix available: move_to_setup
